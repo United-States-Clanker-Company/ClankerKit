@@ -1,0 +1,572 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 77;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		13925751276276E73DF78285 /* ClankerKit in Frameworks */ = {isa = PBXBuildFile; productRef = 9BB923C76E64FE7357CD0BB3 /* ClankerKit */; };
+		3A3D59F3B1FADCC57FF08201 /* SignInSheet.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1831D6D0EB7612C86E910E78 /* SignInSheet.swift */; };
+		3F4D7BAEC48508E5B8E07BE5 /* SignIn.swift in Sources */ = {isa = PBXBuildFile; fileRef = 66250C846A87FA320A43EF4E /* SignIn.swift */; };
+		5B3A5C8B2461A41AD8E66B39 /* SurfaceAuthApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8B7BC76F24A2F5FB6D89B2CE /* SurfaceAuthApp.swift */; };
+		810ED93C171A988054586395 /* Artwork.swift in Sources */ = {isa = PBXBuildFile; fileRef = F46FC69322D0E71D5134318B /* Artwork.swift */; };
+		8354DEE75A2DA0BD0443AB23 /* Home.swift in Sources */ = {isa = PBXBuildFile; fileRef = E9F6BCC54D3434F92AE24779 /* Home.swift */; };
+		E871F10BFF714B2E9BC503FC /* DemoPayment.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9FD110FB33414FFB955560AD /* DemoPayment.swift */; };
+		7E72167F9EFC426C928A5D03 /* PaymentExample.swift in Sources */ = {isa = PBXBuildFile; fileRef = BF2CDD57B7F149CCBD0D91FF /* PaymentExample.swift */; };
+		3179780D519041448C7347DA /* QuickCapture.swift in Sources */ = {isa = PBXBuildFile; fileRef = FFBD8673C4304E299E5F4660 /* QuickCapture.swift */; };
+		BC157C7F39B64D479B63C20F /* PaymentUITests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8D3C139AFE404606AC44B2E9 /* PaymentUITests.swift */; };
+		A70F1390F032458CFF2109CF /* SurfaceAuthUITests.swift in Sources */ = {isa = PBXBuildFile; fileRef = BAEC45AD5EB5C6E17C4E3794 /* SurfaceAuthUITests.swift */; };
+		A9E88F0F8506407A8192B08C /* DemoPaymentTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3695ACC8004A4C72A3192E3E /* DemoPaymentTests.swift */; };
+		1E6C7352F1A0410F88418AB3 /* QuickCaptureTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 925EF931A37B426F9065250F /* QuickCaptureTests.swift */; };
+		BB8ECF877815316919C17E6B /* SignInTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 82E6EE3C9B753CF03B790B49 /* SignInTests.swift */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXContainerItemProxy section */
+		0674419B50916D375A3EF679 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 47A557BCDE97D3349DDD01DF /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 16AE6B31D87DBC553BE75B7A;
+			remoteInfo = SurfaceAuth;
+		};
+		5C706477970C7BC0D8DCB54D /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 47A557BCDE97D3349DDD01DF /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 16AE6B31D87DBC553BE75B7A;
+			remoteInfo = SurfaceAuth;
+		};
+/* End PBXContainerItemProxy section */
+
+/* Begin PBXFileReference section */
+		06F3704D4F933564743B41FD /* ClankerKit */ = {isa = PBXFileReference; lastKnownFileType = folder; name = "ClankerKit"; path = ..; sourceTree = SOURCE_ROOT; };
+		1831D6D0EB7612C86E910E78 /* SignInSheet.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SignInSheet.swift; sourceTree = "<group>"; };
+		66250C846A87FA320A43EF4E /* SignIn.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SignIn.swift; sourceTree = "<group>"; };
+		80D548687F0CED6CA56A2526 /* SurfaceAuthUITests.xctest */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.cfbundle; path = SurfaceAuthUITests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+		3695ACC8004A4C72A3192E3E /* DemoPaymentTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DemoPaymentTests.swift; sourceTree = "<group>"; };
+		925EF931A37B426F9065250F /* QuickCaptureTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = QuickCaptureTests.swift; sourceTree = "<group>"; };
+		82E6EE3C9B753CF03B790B49 /* SignInTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SignInTests.swift; sourceTree = "<group>"; };
+		8B7BC76F24A2F5FB6D89B2CE /* SurfaceAuthApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SurfaceAuthApp.swift; sourceTree = "<group>"; };
+		8D3C139AFE404606AC44B2E9 /* PaymentUITests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PaymentUITests.swift; sourceTree = "<group>"; };
+		BAEC45AD5EB5C6E17C4E3794 /* SurfaceAuthUITests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SurfaceAuthUITests.swift; sourceTree = "<group>"; };
+		BB03B30347337F33E175B6D7 /* SurfaceAuth.app */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.application; path = SurfaceAuth.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		E9F6BCC54D3434F92AE24779 /* Home.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Home.swift; sourceTree = "<group>"; };
+		9FD110FB33414FFB955560AD /* DemoPayment.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DemoPayment.swift; sourceTree = "<group>"; };
+		BF2CDD57B7F149CCBD0D91FF /* PaymentExample.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PaymentExample.swift; sourceTree = "<group>"; };
+		FFBD8673C4304E299E5F4660 /* QuickCapture.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = QuickCapture.swift; sourceTree = "<group>"; };
+		EF1CA1C3D12CC318AEDF9032 /* SurfaceAuthTests.xctest */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.cfbundle; path = SurfaceAuthTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+		F46FC69322D0E71D5134318B /* Artwork.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Artwork.swift; sourceTree = "<group>"; };
+/* End PBXFileReference section */
+
+/* Begin PBXFrameworksBuildPhase section */
+		D11515EE972F2EF959103E12 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				13925751276276E73DF78285 /* ClankerKit in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXFrameworksBuildPhase section */
+
+/* Begin PBXGroup section */
+		0F94FF4545CCEC8F243F1438 = {
+			isa = PBXGroup;
+			children = (
+				442232D007887B2F17399CA7 /* Packages */,
+				8FF85FF37EECCC2F3253874A /* SurfaceAuth */,
+				362E947E4A7A749DC5DC7D12 /* SurfaceAuthTests */,
+				585999631703A5FED2A3ABE9 /* SurfaceAuthUITests */,
+				84347109B84D53D74FF0625C /* Products */,
+			);
+			sourceTree = "<group>";
+		};
+		362E947E4A7A749DC5DC7D12 /* SurfaceAuthTests */ = {
+			isa = PBXGroup;
+			children = (
+				3695ACC8004A4C72A3192E3E /* DemoPaymentTests.swift */,
+				925EF931A37B426F9065250F /* QuickCaptureTests.swift */,
+				82E6EE3C9B753CF03B790B49 /* SignInTests.swift */,
+			);
+			path = SurfaceAuthTests;
+			sourceTree = "<group>";
+		};
+		442232D007887B2F17399CA7 /* Packages */ = {
+			isa = PBXGroup;
+			children = (
+				06F3704D4F933564743B41FD /* ClankerKit */,
+			);
+			name = Packages;
+			sourceTree = "<group>";
+		};
+		585999631703A5FED2A3ABE9 /* SurfaceAuthUITests */ = {
+			isa = PBXGroup;
+			children = (
+				8D3C139AFE404606AC44B2E9 /* PaymentUITests.swift */,
+				BAEC45AD5EB5C6E17C4E3794 /* SurfaceAuthUITests.swift */,
+			);
+			path = SurfaceAuthUITests;
+			sourceTree = "<group>";
+		};
+		84347109B84D53D74FF0625C /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				BB03B30347337F33E175B6D7 /* SurfaceAuth.app */,
+				EF1CA1C3D12CC318AEDF9032 /* SurfaceAuthTests.xctest */,
+				80D548687F0CED6CA56A2526 /* SurfaceAuthUITests.xctest */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+		8FF85FF37EECCC2F3253874A /* SurfaceAuth */ = {
+			isa = PBXGroup;
+			children = (
+				F46FC69322D0E71D5134318B /* Artwork.swift */,
+				E9F6BCC54D3434F92AE24779 /* Home.swift */,
+				9FD110FB33414FFB955560AD /* DemoPayment.swift */,
+				BF2CDD57B7F149CCBD0D91FF /* PaymentExample.swift */,
+				FFBD8673C4304E299E5F4660 /* QuickCapture.swift */,
+				66250C846A87FA320A43EF4E /* SignIn.swift */,
+				1831D6D0EB7612C86E910E78 /* SignInSheet.swift */,
+				8B7BC76F24A2F5FB6D89B2CE /* SurfaceAuthApp.swift */,
+			);
+			path = SurfaceAuth;
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		0398EB59E50B8C7B1647A696 /* SurfaceAuthTests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 1A136769AD1C466EECC1954C /* Build configuration list for PBXNativeTarget "SurfaceAuthTests" */;
+			buildPhases = (
+				91D409FCBD38A87567B6189D /* Sources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				7DA7686B20EDE7B446505822 /* PBXTargetDependency */,
+			);
+			name = SurfaceAuthTests;
+			packageProductDependencies = (
+			);
+			productName = SurfaceAuthTests;
+			productReference = EF1CA1C3D12CC318AEDF9032 /* SurfaceAuthTests.xctest */;
+			productType = "com.apple.product-type.bundle.unit-test";
+		};
+		16AE6B31D87DBC553BE75B7A /* SurfaceAuth */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = D73EC21484F3470B80D0DDA8 /* Build configuration list for PBXNativeTarget "SurfaceAuth" */;
+			buildPhases = (
+				2A133AF107403DA694787CF5 /* Sources */,
+				D11515EE972F2EF959103E12 /* Frameworks */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = SurfaceAuth;
+			packageProductDependencies = (
+				9BB923C76E64FE7357CD0BB3 /* ClankerKit */,
+			);
+			productName = SurfaceAuth;
+			productReference = BB03B30347337F33E175B6D7 /* SurfaceAuth.app */;
+			productType = "com.apple.product-type.application";
+		};
+		24E92F400257FD2824E3F459 /* SurfaceAuthUITests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 81B70D389800C196C00F7608 /* Build configuration list for PBXNativeTarget "SurfaceAuthUITests" */;
+			buildPhases = (
+				FA8324FB5D7D576A6D0F3E4C /* Sources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				4B10290E5D44DD5290CCEF49 /* PBXTargetDependency */,
+			);
+			name = SurfaceAuthUITests;
+			packageProductDependencies = (
+			);
+			productName = SurfaceAuthUITests;
+			productReference = 80D548687F0CED6CA56A2526 /* SurfaceAuthUITests.xctest */;
+			productType = "com.apple.product-type.bundle.ui-testing";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		47A557BCDE97D3349DDD01DF /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = YES;
+				LastUpgradeCheck = 1430;
+				TargetAttributes = {
+					24E92F400257FD2824E3F459 = {
+						TestTargetID = 16AE6B31D87DBC553BE75B7A;
+					};
+				};
+			};
+			buildConfigurationList = 0610211A0C30BB22F841C5BB /* Build configuration list for PBXProject "SurfaceAuth" */;
+			developmentRegion = en;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				Base,
+				en,
+			);
+			mainGroup = 0F94FF4545CCEC8F243F1438;
+			minimizedProjectReferenceProxies = 1;
+			packageReferences = (
+				742D600E41AE8A0F1C40CF0E /* XCLocalSwiftPackageReference ".." */,
+			);
+			preferredProjectObjectVersion = 77;
+			productRefGroup = 84347109B84D53D74FF0625C /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				16AE6B31D87DBC553BE75B7A /* SurfaceAuth */,
+				0398EB59E50B8C7B1647A696 /* SurfaceAuthTests */,
+				24E92F400257FD2824E3F459 /* SurfaceAuthUITests */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXSourcesBuildPhase section */
+		2A133AF107403DA694787CF5 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				810ED93C171A988054586395 /* Artwork.swift in Sources */,
+				8354DEE75A2DA0BD0443AB23 /* Home.swift in Sources */,
+				E871F10BFF714B2E9BC503FC /* DemoPayment.swift in Sources */,
+				7E72167F9EFC426C928A5D03 /* PaymentExample.swift in Sources */,
+				3179780D519041448C7347DA /* QuickCapture.swift in Sources */,
+				3F4D7BAEC48508E5B8E07BE5 /* SignIn.swift in Sources */,
+				3A3D59F3B1FADCC57FF08201 /* SignInSheet.swift in Sources */,
+				5B3A5C8B2461A41AD8E66B39 /* SurfaceAuthApp.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		91D409FCBD38A87567B6189D /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				A9E88F0F8506407A8192B08C /* DemoPaymentTests.swift in Sources */,
+				1E6C7352F1A0410F88418AB3 /* QuickCaptureTests.swift in Sources */,
+				BB8ECF877815316919C17E6B /* SignInTests.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		FA8324FB5D7D576A6D0F3E4C /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				BC157C7F39B64D479B63C20F /* PaymentUITests.swift in Sources */,
+				A70F1390F032458CFF2109CF /* SurfaceAuthUITests.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin PBXTargetDependency section */
+		4B10290E5D44DD5290CCEF49 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = 16AE6B31D87DBC553BE75B7A /* SurfaceAuth */;
+			targetProxy = 5C706477970C7BC0D8DCB54D /* PBXContainerItemProxy */;
+		};
+		7DA7686B20EDE7B446505822 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = 16AE6B31D87DBC553BE75B7A /* SurfaceAuth */;
+			targetProxy = 0674419B50916D375A3EF679 /* PBXContainerItemProxy */;
+		};
+/* End PBXTargetDependency section */
+
+/* Begin XCBuildConfiguration section */
+		68E6E231DA00006BD7A42BC9 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_IDENTITY = "iPhone Developer";
+				INFOPLIST_KEY_CFBundleDisplayName = Surface;
+				INFOPLIST_KEY_NSCameraUsageDescription = "Use the back camera to take a photo in Quick Capture.";
+				INFOPLIST_KEY_NSPhotoLibraryAddUsageDescription = "Save the photos you take with Quick Capture to your library.";
+				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
+				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
+				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad = "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
+				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPhone = UIInterfaceOrientationPortrait;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.clankerkit.example.SurfaceAuth;
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Release;
+		};
+		74B55FF6F686E08DD587BCDA /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@loader_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.clankerkit.example.SurfaceAuthUITests;
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_TARGET_NAME = SurfaceAuth;
+			};
+			name = Debug;
+		};
+		7C331F327AC7E1272682760F /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				ENABLE_NS_ASSERTIONS = NO;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				GENERATE_INFOPLIST_FILE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 27.0;
+				MTL_ENABLE_DEBUG_INFO = NO;
+				MTL_FAST_MATH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = iphoneos;
+				SWIFT_COMPILATION_MODE = wholemodule;
+				SWIFT_OPTIMIZATION_LEVEL = "-O";
+				SWIFT_VERSION = 6.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Release;
+		};
+		AEB1D3216C558F9074CE3763 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@loader_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.clankerkit.example.SurfaceAuthTests;
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/SurfaceAuth.app/SurfaceAuth";
+			};
+			name = Debug;
+		};
+		BA465793A88939418AD8DBC9 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_TESTABILITY = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_DYNAMIC_NO_PIC = NO;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				GCC_PREPROCESSOR_DEFINITIONS = (
+					"$(inherited)",
+					"DEBUG=1",
+				);
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				GENERATE_INFOPLIST_FILE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 27.0;
+				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
+				MTL_FAST_MATH = YES;
+				ONLY_ACTIVE_ARCH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = iphoneos;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG;
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+				SWIFT_VERSION = 6.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Debug;
+		};
+		C1A26B4D1EFFF7B6BCFDAFBE /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_IDENTITY = "iPhone Developer";
+				INFOPLIST_KEY_CFBundleDisplayName = Surface;
+				INFOPLIST_KEY_NSCameraUsageDescription = "Use the back camera to take a photo in Quick Capture.";
+				INFOPLIST_KEY_NSPhotoLibraryAddUsageDescription = "Save the photos you take with Quick Capture to your library.";
+				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
+				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
+				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad = "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
+				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPhone = UIInterfaceOrientationPortrait;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.clankerkit.example.SurfaceAuth;
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Debug;
+		};
+		EA52A989203098BEE86B1F5D /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@loader_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.clankerkit.example.SurfaceAuthUITests;
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_TARGET_NAME = SurfaceAuth;
+			};
+			name = Release;
+		};
+		F3A990C7CDA37C515FEA019E /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@loader_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.clankerkit.example.SurfaceAuthTests;
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/SurfaceAuth.app/SurfaceAuth";
+			};
+			name = Release;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		0610211A0C30BB22F841C5BB /* Build configuration list for PBXProject "SurfaceAuth" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				BA465793A88939418AD8DBC9 /* Debug */,
+				7C331F327AC7E1272682760F /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		1A136769AD1C466EECC1954C /* Build configuration list for PBXNativeTarget "SurfaceAuthTests" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				AEB1D3216C558F9074CE3763 /* Debug */,
+				F3A990C7CDA37C515FEA019E /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		81B70D389800C196C00F7608 /* Build configuration list for PBXNativeTarget "SurfaceAuthUITests" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				74B55FF6F686E08DD587BCDA /* Debug */,
+				EA52A989203098BEE86B1F5D /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		D73EC21484F3470B80D0DDA8 /* Build configuration list for PBXNativeTarget "SurfaceAuth" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				C1A26B4D1EFFF7B6BCFDAFBE /* Debug */,
+				68E6E231DA00006BD7A42BC9 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+/* End XCConfigurationList section */
+
+/* Begin XCLocalSwiftPackageReference section */
+		742D600E41AE8A0F1C40CF0E /* XCLocalSwiftPackageReference ".." */ = {
+			isa = XCLocalSwiftPackageReference;
+			relativePath = ..;
+		};
+/* End XCLocalSwiftPackageReference section */
+
+/* Begin XCSwiftPackageProductDependency section */
+		9BB923C76E64FE7357CD0BB3 /* ClankerKit */ = {
+			isa = XCSwiftPackageProductDependency;
+			productName = "ClankerKit";
+		};
+/* End XCSwiftPackageProductDependency section */
+	};
+	rootObject = 47A557BCDE97D3349DDD01DF /* Project object */;
+}

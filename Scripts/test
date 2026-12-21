@@ -1,0 +1,13 @@
+#!/bin/bash
+set -euo pipefail
+cd "$(dirname "$0")/.."
+
+device=$(xcrun simctl create "ClankerKit Tests" "iPhone 18 Pro")
+trap 'xcrun simctl delete "$device"' EXIT
+xcrun simctl bootstatus "$device" -b
+xcrun simctl privacy "$device" grant photos-add com.clankerkit.example.SurfaceAuth
+
+# Run on the device with the Photos grant instead of a test runner clone.
+options=(-destination "platform=iOS Simulator,id=$device" -parallel-testing-enabled NO)
+xcodebuild test -scheme ClankerKit "${options[@]}"
+xcodebuild test -project Example/SurfaceAuth.xcodeproj -scheme SurfaceAuth "${options[@]}"
