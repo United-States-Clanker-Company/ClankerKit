@@ -7,13 +7,19 @@ struct Home: View {
 
     var body: some View {
         VStack(alignment: .leading, spacing: 32) {
-            Text("Welcome\nhome.")
-                .font(.system(size: 72, weight: .semibold))
-                .tracking(-4)
-                .lineSpacing(-8)
-                .minimumScaleFactor(0.6)
-                .accessibilityAddTraits(.isHeader)
-                .accessibilityIdentifier("home")
+            HStack(alignment: .top) {
+                Text("Welcome\nhome.")
+                    .font(.system(size: 72, weight: .semibold))
+                    .tracking(-4)
+                    .lineSpacing(-8)
+                    .lineLimit(2)
+                    .minimumScaleFactor(0.6)
+                    .accessibilityAddTraits(.isHeader)
+                    .accessibilityIdentifier("home")
+                Spacer(minLength: 0)
+                HelpFlag(member: member)
+                    .padding(.top, 10)
+            }
             Spacer(minLength: 0)
             Artwork()
                 .aspectRatio(1, contentMode: .fit)
@@ -41,6 +47,7 @@ struct Home: View {
         .offset(y: visible || reduceMotion ? 0 : 16)
         .frame(maxWidth: .infinity)
         .background(Color.paper.ignoresSafeArea())
+        .ignoresSafeArea(.keyboard)
         .preferredColorScheme(.light)
         .onAppear {
             withAnimation(reduceMotion ? nil : .smooth(duration: 0.48)) { visible = true }

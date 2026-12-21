@@ -15,6 +15,7 @@ function showExample(name) {
   if (name === "signin") signIn();
   if (name === "payment") payment();
   if (name === "capture") capture();
+  if (name === "resolve") welcome(makeSheet(), "4155550123");
 }
 
 function makeSheet() {
@@ -45,18 +46,6 @@ function signIn() {
     app.onkeydown = null;
     const sheet = display("closed", `<button aria-label="Sign in">${icon("message")}</button>`);
     sheet.querySelector("button").onclick = () => keyboard(false);
-  }
-
-  function welcome() {
-    const sheet = display("home", `<div>
-      <strong>Welcome<br>home.</strong>
-      <canvas class="portrait" width="600" height="600"></canvas>
-      <small>Verified number</small>
-      +1 (${phone.slice(0, 3)}) ${phone.slice(3, 6)}-${phone.slice(6)}
-      <button class="done">Done</button>
-    </div>`);
-    sheet.querySelector("canvas").getContext("2d").drawImage(wallpaper, 0, 0, 600, 600);
-    sheet.querySelector("button").onclick = close;
   }
 
   function keyboard(isCode, retry = false) {
@@ -125,7 +114,7 @@ function signIn() {
         display(stage, '<div class="wait" role="status" aria-label="Checking"></div>');
         pending = setTimeout(() => {
           if (!isCode) keyboard(true);
-          else if (code === expected) welcome();
+          else if (code === expected) welcome(display, phone, close);
           else keyboard(true, true);
         }, 590);
       }, 250);
@@ -142,6 +131,113 @@ function signIn() {
     edit(isCode ? code : phone);
   }
   keyboard(false);
+}
+
+function welcome(display, phone, close) {
+  const number = `+1 (${phone.slice(0, 3)}) ${phone.slice(3, 6)}-${phone.slice(6)}`;
+  const sheet = display("home", `<div>
+    <strong>Welcome<br>home.</strong>
+    <button class="flag" aria-label="Report a bug">${icon("flag")}</button>
+    <canvas class="portrait" width="600" height="600"></canvas>
+    <small>Verified number</small>
+    ${number}
+    ${close ? '<button class="done">Done</button>' : ""}
+  </div>
+  <section class="resolve" role="dialog" aria-label="Report a bug" inert>
+    <div class="panel">
+      <div class="report-pages">
+        <form>
+          <div class="bar">What went wrong?
+            <button type="button" class="round" aria-label="Close report">${icon("close")}</button>
+          </div>
+          <textarea aria-label="Describe the issue" placeholder="Describe the issue…"></textarea>
+          <p role="alert" hidden>Describe the issue before submitting.</p>
+          <button class="pay">Submit report</button>
+        </form>
+        <div class="follow-up" inert>
+          <div class="bar">
+            <button class="round" aria-label="Back">${icon("chevron")}</button>
+            <span role="heading" aria-level="2" tabindex="-1" aria-describedby="contact">Can we follow up?</span>
+          </div>
+          <span id="contact">We’ll only text ${number} if we need more details about your report.</span>
+          <button class="pay">Yes, text me</button>
+          <button class="pay secondary">No thanks</button>
+        </div>
+      </div>
+      <div class="confirmation">
+        <span class="success">${icon("check")}</span>
+        <span role="status"></span>
+      </div>
+    </div>
+  </section>`);
+  const home = sheet.firstElementChild;
+  home.querySelector("canvas").getContext("2d").drawImage(wallpaper, 0, 0, 600, 600);
+  if (close) home.querySelector(".done").onclick = close;
+  const flag = home.querySelector(".flag");
+  const layer = sheet.querySelector(".resolve");
+  const form = layer.querySelector("form");
+  const field = form.querySelector("textarea");
+  const error = form.querySelector("p");
+  const followUp = layer.querySelector(".follow-up");
+  const status = layer.querySelector('[role="status"]');
+
+  function dismiss() {
+    form.inert = true;
+    layer.dataset.stage = "closing";
+    pending = setTimeout(() => {
+      layer.inert = true;
+      home.inert = false;
+      flag.focus({ preventScroll: true });
+    }, reducedMotion.matches ? 0 : 420);
+  }
+
+  function editReport() {
+    followUp.inert = true;
+    form.inert = false;
+    layer.dataset.stage = "form";
+    field.focus({ preventScroll: true });
+  }
+
+  flag.onclick = () => {
+    home.inert = true;
+    layer.inert = false;
+    field.value = status.textContent = "";
+    error.hidden = true;
+    editReport();
+  };
+  field.oninput = () => { error.hidden = true; };
+  form.querySelector(".round").onclick = dismiss;
+  followUp.querySelector(".round").onclick = editReport;
+  app.onkeydown = event => {
+    if (event.key !== "Escape" || layer.inert) return;
+    if (!form.inert) dismiss();
+    else if (!followUp.inert) editReport();
+  };
+  form.onsubmit = event => {
+    event.preventDefault();
+    if (!field.value.trim()) {
+      error.hidden = false;
+      field.focus({ preventScroll: true });
+      return;
+    }
+    form.inert = true;
+    followUp.inert = false;
+    layer.dataset.stage = "follow-up";
+    followUp.querySelector('[role="heading"]').focus({ preventScroll: true });
+  };
+  for (const choice of followUp.querySelectorAll(".pay")) {
+    choice.onclick = () => {
+      followUp.inert = true;
+      const answer = choice.textContent;
+      choice.textContent = "Submitting…";
+      pending = setTimeout(() => {
+        layer.dataset.stage = "success";
+        status.textContent = "Report submitted";
+        choice.textContent = answer;
+        pending = setTimeout(dismiss, 1100);
+      }, 600);
+    };
+  }
 }
 
 function capture() {
