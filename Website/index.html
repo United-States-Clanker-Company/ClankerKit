@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-theme="dark">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -17,7 +17,7 @@
   <link rel="stylesheet" href="demo.css">
   <script>
     try {
-      if (localStorage.theme) document.documentElement.dataset.theme = localStorage.theme;
+      if (localStorage.theme === "light") document.documentElement.dataset.theme = "light";
     } catch {}
   </script>
   <script defer src="site.js"></script>
@@ -27,44 +27,72 @@
 <body id="top">
   <a class="skip" href="#installation">Skip to documentation</a>
   <header>
-    <nav class="wrap" aria-label="Main">
-      <a class="brand" href="#top"><img src="mark.svg" alt="" width="34" height="34">ClankerKit</a>
-      <a href="https://github.com/United-States-Clanker-Company/ClankerKit/tree/0.1.0" class="version">v0.1.0</a>
+    <nav aria-label="Main">
+      <a class="brand" href="#top">
+        <img src="mark.svg" alt="" width="37" height="37">
+        <span>Clanker<span class="kit">Kit</span><small>SwiftUI component library</small></span>
+      </a>
       <div class="links">
         <a href="#installation">Docs</a>
         <button class="icon compact" id="mobile-search" aria-label="Search docs"><svg aria-hidden="true"><use href="icons.svg#search"/></svg></button>
         <a href="#surface" class="wide">Components</a>
         <a href="#examples" class="wide">Examples</a>
       </div>
-      <a class="icon wide" href="https://github.com/United-States-Clanker-Company/ClankerKit" aria-label="GitHub repository"><svg aria-hidden="true"><use href="icons.svg#github"/></svg></a>
+      <a class="github" href="https://github.com/United-States-Clanker-Company/ClankerKit" aria-label="GitHub repository"><svg aria-hidden="true"><use href="icons.svg#github"/></svg> <span>GitHub</span></a>
       <button type="button" class="icon" id="theme" aria-label="Toggle dark mode"><svg aria-hidden="true"><use href="icons.svg#moon"/></svg><svg aria-hidden="true"><use href="icons.svg#sun"/></svg></button>
     </nav>
   </header>
   <main>
     <section class="hero" aria-labelledby="title">
-      <canvas id="waves" aria-hidden="true"></canvas>
-      <div class="wrap intro">
-        <div class="pitch">
-          <h1 id="title">ClankerKit</h1>
-          <p>Open-source SwiftUI components for sign-in, camera capture, and checkout.</p>
-          <div class="actions">
-            <a href="#installation" class="primary">Get started <svg aria-hidden="true"><use href="icons.svg#arrow"/></svg></a>
-            <a href="https://github.com/United-States-Clanker-Company/ClankerKit"><svg aria-hidden="true"><use href="icons.svg#github"/></svg> View on GitHub</a>
-          </div>
-          <div class="requirements">
-            <span><svg aria-hidden="true"><use href="icons.svg#swift"/></svg> Swift 6.4</span>
-            <span><svg aria-hidden="true"><use href="icons.svg#iphone"/></svg> iOS 27+</span>
-            <a href="https://github.com/United-States-Clanker-Company/ClankerKit/blob/master/LICENSE"><svg aria-hidden="true"><use href="icons.svg#license"/></svg> MIT License</a>
-          </div>
+      <div class="pitch">
+        <h1 id="title">Turn a button into a full-screen flow.</h1>
+        <p>ClankerKit brings sign-in, camera capture, and checkout to SwiftUI. Each interaction opens where you tap and grows to fit its content.</p>
+        <div class="requirements">
+          <a href="https://github.com/United-States-Clanker-Company/ClankerKit/tree/0.1.0">v0.1.0</a>
+          <span>Swift 6.4</span>
+          <span>iOS 27+</span>
+          <a href="https://github.com/United-States-Clanker-Company/ClankerKit/blob/master/LICENSE">MIT License</a>
         </div>
-        <div id="demo" role="region" aria-label="Interactive examples. Simulated on this page, no messages or payments are sent." data-demo="signin">
-          <div class="device">
-            <svg class="note" aria-hidden="true" viewBox="0 0 94 82">
-              <g transform="translate(28 2) rotate(8)">
-                <path d="M2 5Q10 4 21 2M12 4C11 7 9 12 9 18m10-9-3 10c2-5 7-11 10-10m3 0c-7 16 5 6 8-1 0 16-8 24-13 20-3-4 9-9 17-13M50 9q-6 15 2 8l7-8m1-4c-3 7-10 22 5 10M54 12l12-4M51 4l1-1"/>
-              </g>
-              <path d="M70 32C81 61 47 78 7 67m13-9C14 62 7 65 4 66q6 5 14 12"/>
+        <div class="actions">
+          <a href="#installation" class="primary">Get started <svg aria-hidden="true"><use href="icons.svg#arrow"/></svg></a>
+          <button id="package-copy">Copy package URL <svg aria-hidden="true"><use href="icons.svg#copy"/></svg></button>
+        </div>
+        <div class="controls" role="group" aria-label="Choose an example">
+          <div class="caption">Interactive examples</div>
+          <button data-show="signin" aria-pressed="true">
+            <svg class="diagram" viewBox="0 0 52 22" aria-hidden="true">
+              <rect x="1" y="4" width="12" height="14" rx="2"/>
+              <path d="M17 11h12m-4-4 4 4-4 4"/>
+              <rect x="34" y="1" width="17" height="20" rx="2"/>
+              <path class="lit" d="M37 7h3m1 0h3m1 0h3M37 11h3m1 0h3m1 0h3M37 15h3m1 0h3m1 0h3"/>
             </svg>
+            Sign in <small>NumericKeypad</small>
+            <svg aria-hidden="true"><use href="icons.svg#arrow"/></svg>
+          </button>
+          <button data-show="capture" aria-pressed="false">
+            <svg class="diagram" viewBox="0 0 52 22" aria-hidden="true">
+              <path d="M1 8V2h6m7 0h6v6m0 6v6h-6m-7 0H1v-6M24 11h10m-4-4 4 4-4 4"/>
+              <circle cx="10.5" cy="11" r="4.5"/>
+              <path d="M38 4h13v14H38z"/>
+              <path class="lit" d="m40 15 4-5 2 3 3-2v5h-9z"/>
+            </svg>
+            Capture <small>CaptureSurface</small>
+            <svg aria-hidden="true"><use href="icons.svg#arrow"/></svg>
+          </button>
+          <button data-show="payment" aria-pressed="false">
+            <svg class="diagram" viewBox="0 0 52 22" aria-hidden="true">
+              <rect x="1" y="4" width="19" height="14" rx="1"/>
+              <path d="M1 9h19M4 14h5m15-3h9m-4-4 4 4-4 4M37 2h14v18H37z"/>
+              <path class="lit" d="m40 11 3 3 5-6"/>
+            </svg>
+            Payment <small>PaymentSheet</small>
+            <svg aria-hidden="true"><use href="icons.svg#arrow"/></svg>
+          </button>
+        </div>
+      </div>
+      <div id="demo" role="region" aria-label="Interactive examples. Simulated on this page, no messages or payments are sent." data-demo="signin">
+        <div class="stage">
+          <div class="device">
             <div class="screen">
               <canvas id="artwork" width="900" height="1956" aria-hidden="true"></canvas>
               <div class="status" aria-hidden="true">
@@ -85,19 +113,15 @@
               </div>
             </div>
           </div>
-          <div class="controls">
-            <div role="group" aria-label="Choose an example">
-              <button data-show="signin" aria-pressed="true"><svg aria-hidden="true"><use href="icons.svg#message"/></svg> Sign in</button>
-              <button data-show="capture" aria-pressed="false"><svg aria-hidden="true"><use href="icons.svg#camera"/></svg> Capture</button>
-              <button data-show="payment" aria-pressed="false"><svg aria-hidden="true"><use href="icons.svg#card"/></svg> Payment</button>
-            </div>
-            <button id="reset" aria-label="Restart example" title="Restart example"><svg aria-hidden="true"><use href="icons.svg#reset"/></svg></button>
-          </div>
+        </div>
+        <div class="demo-bar">
+          <span>Live preview</span>
+          <button id="reset" aria-label="Reset example"><svg aria-hidden="true"><use href="icons.svg#reset"/></svg>Reset</button>
         </div>
       </div>
     </section>
 
-    <div class="wrap docs">
+    <div class="docs">
       <aside>
         <button id="search"><svg aria-hidden="true"><use href="icons.svg#search"/></svg> Search docs <kbd>⌘ K</kbd></button>
         <nav aria-label="Documentation">
@@ -299,8 +323,8 @@ struct Checkout: View {
       </article>
     </div>
   </main>
-  <footer class="wrap">
-    <a href="#top" class="brand"><img src="mark.svg" width="26" height="26" alt="">ClankerKit</a>
+  <footer>
+    <a href="#top" class="brand"><img src="mark.svg" width="26" height="26" alt=""><span>Clanker<span class="kit">Kit</span></span></a>
     <a href="https://github.com/United-States-Clanker-Company/ClankerKit/blob/master/LICENSE">MIT License</a>
     <a href="https://github.com/United-States-Clanker-Company/ClankerKit">GitHub <svg aria-hidden="true"><use href="icons.svg#external"/></svg></a>
   </footer>

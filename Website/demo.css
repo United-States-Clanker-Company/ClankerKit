@@ -1,16 +1,48 @@
 #demo {
-  --width: clamp(258px, min(22vw, 33vh), 310px);
+  --width: clamp(244px, 25vw, 265px);
   --spring: .48s cubic-bezier(.24, 1.24, .28, 1);
-  --accent: #df440b;
   display: grid;
-  justify-items: center;
-  gap: 32px;
-  min-width: 0;
+  grid-template-rows: 1fr auto;
+  border-left: 1px solid var(--rule);
   user-select: none;
   -webkit-user-select: none;
 }
-#demo[data-demo="capture"] { --accent: #2966d3 }
-#demo[data-demo="payment"] { --accent: #8842d4 }
+.stage {
+  position: relative;
+  container-type: inline-size;
+  display: grid;
+  place-items: center;
+  padding: 28px 0;
+  background: radial-gradient(light-dark(#c3c2bc, #3b3a38) .85px, transparent .95px) center / 14px 14px, var(--canvas);
+}
+.stage::before, .stage::after {
+  position: absolute;
+  content: "+";
+  color: var(--muted);
+  font: 16px/1 var(--mono);
+  left: 15px;
+  right: 15px;
+  text-shadow: calc(100cqi - 40px) 0;
+}
+.stage::before { top: 12px }
+.stage::after { bottom: 12px }
+.demo-bar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding-inline: 20px;
+  border-top: 1px solid var(--line);
+}
+.demo-bar span { display: flex; align-items: center; gap: 9px }
+.demo-bar span::before { content: ""; width: 6px; height: 6px; background: var(--orange) }
+#reset { display: flex; align-items: center; gap: 7px; font: 12px var(--mono); height: 40px }
+#reset svg { transition: transform .4s }
+#reset:hover svg { transform: rotate(-35deg) }
+#reset:active svg { transform: rotate(-180deg) }
+@media (max-width: 720px) {
+  #demo { --width: min(72vw, 270px); border-left: 0; border-top: 1px solid var(--line) }
+}
+
 .device {
   width: var(--width);
   height: calc(var(--width) * 2.045);
@@ -21,7 +53,7 @@
   box-shadow:
     inset 0 0 0 1px #181819, inset 0 0 0 2px #a3a2a2, inset 0 0 0 4px #4b494b,
     inset 0 0 0 5px #050506, inset 0 0 0 14px black,
-    0 1px 2px #0003, 0 8px 12px -5px #230b0126, 0 30px 52px -14px #47210844;
+    0 10px 25px #0004;
 }
 .device::before, .device::after {
   content: "";
@@ -44,7 +76,7 @@
   isolation: isolate;
   position: relative;
   container-type: inline-size;
-  color: #1c1817;
+  color: light-dark(#1c1817, #faf9f7);
   font-family: -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
   -webkit-mask-image: linear-gradient(white, white);
 }
@@ -99,51 +131,9 @@
   background: radial-gradient(ellipse at 65% 20%, #1b2640, #090a11 55%, #24262c);
   border-radius: 50%;
 }
-.note {
-  position: absolute;
-  top: 50%;
-  left: calc(100% + 13px);
-  width: 94px;
-  height: 82px;
-  color: var(--body);
-  pointer-events: none;
-}
-.controls { display: flex; align-items: center; gap: 12px; position: relative }
-.controls [role="group"], #reset {
-  background: var(--soft);
-  box-shadow: inset 0 0 0 1px #8383881c;
-  border-radius: 30px;
-}
-.controls [role="group"] { display: flex; padding: 4px }
-.controls button {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 7px;
-  color: var(--muted);
-  font-size: 14px;
-  letter-spacing: -.02em;
-  font-weight: 500;
-  border-radius: 24px;
-  height: 38px;
-  padding: 0 16px;
-}
-.controls button[aria-pressed="true"] {
-  color: var(--ink);
-  background: var(--paper);
-  box-shadow: 0 1px 4px #0002, 0 0 0 1px #00000008;
-  font-weight: 600;
-}
-.controls button svg { width: 17px; height: 17px }
-.controls button[aria-pressed="true"] svg { color: var(--accent); stroke-width: 2.15 }
-.controls button:hover { color: var(--ink) }
-#reset { width: 40px; height: 40px; padding: 0 }
-#reset svg { transition: transform .4s }
-#reset:hover svg { transform: rotate(-35deg) }
-#reset:active svg { transform: rotate(-180deg) }
-
 #app {
-  --fill: #fcfaf7;
+  --fill: light-dark(#fcfaf7, #1c1c1e);
+  --key: light-dark(#efebe8, #343436);
   font-size: 4.2cqw;
   font-weight: 550;
   letter-spacing: -.02em;
@@ -186,7 +176,7 @@
 }
 #app:not(.replay) .phone > div { animation: none }
 .sheet .bar { position: relative; display: grid; place-items: center; height: 11cqw; font-size: 5cqw; font-weight: 620 }
-.round { height: 10.8cqw; width: 10.8cqw; border-radius: 50%; background: #1c181710 }
+.round { height: 10.8cqw; width: 10.8cqw; border-radius: 50%; background: var(--key) }
 .bar .round { position: absolute; left: 0 }
 .round svg { width: 5cqw; height: 5cqw }
 .sheet.phone, .sheet.code { height: 109cqw }
@@ -204,7 +194,7 @@
 .phone .digits span:is(:nth-child(4),:nth-child(7)) { margin-left: .27em }
 .phone .digits::after { content: ""; background: #f45516; width: .65cqw; height: 1.1em; margin-left: .25cqw; border-radius: 1cqw }
 .code .digits { justify-content: space-between; padding: 0 2cqw }
-.digits span:empty { width: .5em; height: .1em; background: #ccc7c5; border-radius: .1em }
+.digits span:empty { width: .5em; height: .1em; background: light-dark(#ccc7c5, #767678); border-radius: .1em }
 .keys {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
@@ -213,12 +203,12 @@
 }
 .keys button[data-digit] {
   font-size: 6.9cqw;
-  background: #efebe8;
+  background: var(--key);
   border-radius: 4.2cqw;
   font-weight: 500 !important;
   font-variant-numeric: tabular-nums;
 }
-.keys button[data-digit]:hover { background: #ebe5e1 }
+.keys button[data-digit]:hover { background: light-dark(#ebe5e1, #525254) }
 .keys button:last-child svg { width: 7cqw; height: 7cqw; stroke-width: 1.7 !important }
 .notice {
   position: absolute;
@@ -241,12 +231,12 @@
 .sheet.home > div { width: 100%; padding: 22cqw 8cqw 0; animation-delay: .25s; text-align: left }
 .sheet.home strong { display: block; font-size: 17cqw; letter-spacing: -.04em; font-weight: 630; line-height: 1.13 }
 .portrait { width: 84cqw; height: 84cqw; border-radius: 50%; margin: 16cqw auto; object-fit: cover }
-.home small { display: block; color: #686562; margin-bottom: 1cqw }
-.home .done { position: absolute; right: 6cqw; bottom: 0; color: #b93200; padding: 3cqw }
+.home small { display: block; color: var(--muted); margin-bottom: 1cqw }
+.home .done { position: absolute; right: 6cqw; bottom: 0; color: var(--link); padding: 3cqw }
 .home .studio .done { bottom: auto; top: 22cqw }
 .home .studio strong { font-size: 10cqw }
 .studio canvas { width: 84cqw; height: 132cqw; margin: 7cqw auto; border-radius: 8cqw; transition: filter .42s }
-.screen:has(.home) .status { color: black }
+.screen:has(.home) .status { color: var(--ink) }
 .wait { display: grid; place-items: center; inset: 0; width: 100%; height: 100% }
 .wait::before {
   content: "";
@@ -260,27 +250,6 @@
 @keyframes spin { to { transform: rotate(360deg) } }
 @keyframes arrive { from { opacity: 0; translate: 0 2cqw; filter: blur(3px) } }
 @keyframes digit { from { opacity: 0; transform: translateY(45%) scale(.9); filter: blur(4px) } }
-
-@media (max-width: 1170px) {
-  .note { left: calc(100% + 8px); width: 82px }
-}
-@media (max-width: 1000px) {
-  #demo { --width: clamp(240px, 27vw, 265px) }
-  .controls button { padding-inline: 11px; font-size: 13px; gap: 5px }
-  .controls { gap: 7px }
-  .note { display: none }
-}
-@media (max-width: 780px) {
-  #demo { --width: min(72vw, 285px); gap: 24px }
-}
-@media (max-width: 380px), (min-width: 781px) and (max-width: 850px) {
-  .controls button { padding-inline: 9px; gap: 4px }
-  .controls button svg { width: 15px; height: 15px }
-  #reset { width: 34px; height: 34px }
-}
-@media (max-width: 340px) {
-  .controls button { padding-inline: 7px; font-size: 12px }
-}
 
 /* The shutter keeps the same center as the camera opens and the thumbnail lands. */
 .capture { position: absolute; inset: 0; transition: background .4s }
@@ -333,11 +302,11 @@
 .product svg { width: 7cqw; height: 7cqw }
 .product strong { display: block; font-size: 4.6cqw }
 .product b { margin-left: auto; font-size: 5cqw }
-.method { background: #efebe8; padding: 3cqw 4cqw; border-radius: 4cqw; margin-bottom: 5cqw }
+.method { background: var(--key); padding: 3cqw 4cqw; border-radius: 4cqw; margin-bottom: 5cqw }
 .method span { margin-left: auto }
-.checkout p { color: #ac2d0a; margin-bottom: 4cqw }
+.checkout p { color: light-dark(#ac2d0a, #ff8f77); margin-bottom: 4cqw }
 .pay, .switch { width: 100%; height: 15cqw }
-.pay { background: #1c1817; color: white; border-radius: 9cqw; gap: 4cqw }
+.pay { background: var(--ink); color: var(--fill); border-radius: 9cqw; gap: 4cqw }
 .receipt { height: 66cqw }
 .success {
   display: grid;

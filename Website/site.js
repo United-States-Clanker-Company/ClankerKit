@@ -30,22 +30,18 @@ function highlight(code) {
   code.append(source.slice(cursor));
 }
 
-for (const block of document.querySelectorAll("pre")) {
-  const code = block.querySelector("code");
-  if (block.dataset.file) highlight(code);
-  const copy = document.createElement("button");
-  const label = block.dataset.file ? "Copy " + block.dataset.file : "Copy to clipboard";
-  copy.setAttribute("aria-label", label);
-  copy.innerHTML = icon("copy");
-  block.append(copy);
+function bindCopy(copy, code) {
+  const label = copy.getAttribute("aria-label") || copy.textContent.trim();
+  const symbol = copy.querySelector("use");
   let timer;
   copy.onclick = async () => {
     try {
       await navigator.clipboard.writeText(code.textContent);
       copy.classList.add("copied");
-      copy.innerHTML = icon("check");
-      copy.setAttribute("aria-label", "Copied");
+      symbol.setAttribute("href", "icons.svg#check");
+      copy.setAttribute("aria-label", label + ", copied");
     } catch {
+      code.scrollIntoView({ block: "center" });
       const range = document.createRange();
       range.selectNodeContents(code);
       const selection = getSelection();
@@ -56,11 +52,22 @@ for (const block of document.querySelectorAll("pre")) {
     clearTimeout(timer);
     timer = setTimeout(() => {
       copy.classList.remove("copied");
-      copy.innerHTML = icon("copy");
+      symbol.setAttribute("href", "icons.svg#copy");
       copy.setAttribute("aria-label", label);
     }, 1800);
   };
 }
+
+for (const block of document.querySelectorAll("pre")) {
+  const code = block.querySelector("code");
+  if (block.dataset.file) highlight(code);
+  const copy = document.createElement("button");
+  copy.setAttribute("aria-label", block.dataset.file ? "Copy " + block.dataset.file : "Copy to clipboard");
+  copy.innerHTML = icon("copy");
+  block.append(copy);
+  bindCopy(copy, code);
+}
+bindCopy(document.querySelector("#package-copy"), document.querySelector("#installation pre code"));
 
 function searchable(text) {
   return text.toLowerCase().replace(/[\s-]+/g, "");

@@ -1,6 +1,6 @@
 const demo = document.querySelector("#demo");
 const app = document.querySelector("#app");
-const choices = demo.querySelectorAll("[data-show]");
+const choices = document.querySelectorAll("[data-show]");
 const wallpaper = document.querySelector("#artwork");
 const reducedMotion = matchMedia("(prefers-reduced-motion: reduce)");
 let pending;
@@ -287,6 +287,7 @@ function payment() {
 for (const choice of choices) {
   choice.onclick = event => {
     showExample(choice.dataset.show);
+    demo.scrollIntoView({ block: "nearest" });
     if (event.detail === 0) app.focus({ preventScroll: true });
   };
 }
