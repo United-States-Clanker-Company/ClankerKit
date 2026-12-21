@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 44 44">
+  <defs>
+    <linearGradient id="face" x2=".6" y2="1">
+      <stop stop-color="#ffad4d"/>
+      <stop offset="1" stop-color="#ff4814"/>
+    </linearGradient>
+    <linearGradient id="edge">
+      <stop stop-color="#ff8937"/>
+      <stop offset=".48" stop-color="#ff5910"/>
+      <stop offset=".72" stop-color="#ed3908"/>
+      <stop offset="1" stop-color="#ff5d0a"/>
+    </linearGradient>
+    <path id="layer" d="M2 10.5c0-1 .9-2 2.6-2.8l14-6.2c2.2-1 4.6-1 6.8 0l14 6.2c3.5 1.55 3.5 4 0 5.6l-14 6.2c-2.2 1-4.6 1-6.8 0l-14-6.2C2.9 12.5 2 11.5 2 10.5Z"/>
+    <g id="plate">
+      <path fill="url(#edge)" d="M2 10.5h40V14c0 1.2-1 2-2.6 2.8l-14 6.3c-2.2 1-4.6 1-6.8 0l-14-6.3C3 16 2 15.2 2 14Z"/>
+      <use href="#layer" fill="url(#face)"/>
+      <path d="m4 13 14.6 6.5q3.4 1.5 6.8 0L40 13" stroke="#ffd19a" stroke-width=".8" fill="none"/>
+    </g>
+  </defs>
+  <use href="#plate" y="19"/>
+  <use href="#plate" y="9.5"/>
+  <use href="#plate"/>
+</svg>

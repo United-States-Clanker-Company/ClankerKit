@@ -1,0 +1,317 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ClankerKit — SwiftUI components for iOS</title>
+  <meta name="description" content="Try sign-in, camera and checkout interactions, then add them to your iOS app with ClankerKit. Open-source SwiftUI components with no external dependencies.">
+  <meta property="og:title" content="ClankerKit — SwiftUI components for iOS">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://clankerkit.dev/">
+  <meta property="og:image" content="https://clankerkit.dev/social.jpg">
+  <meta property="og:image:alt" content="ClankerKit’s SwiftUI sign-in sheet over a folded orange wallpaper.">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="canonical" href="https://clankerkit.dev/">
+  <link rel="icon" href="mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="site.css">
+  <link rel="stylesheet" href="demo.css">
+  <script>
+    try {
+      if (localStorage.theme) document.documentElement.dataset.theme = localStorage.theme;
+    } catch {}
+  </script>
+  <script defer src="site.js"></script>
+  <script defer src="artwork.js"></script>
+  <script defer src="demo.js"></script>
+</head>
+<body id="top">
+  <a class="skip" href="#installation">Skip to documentation</a>
+  <header>
+    <nav class="wrap" aria-label="Main">
+      <a class="brand" href="#top"><img src="mark.svg" alt="" width="34" height="34">ClankerKit</a>
+      <a href="https://github.com/United-States-Clanker-Company/ClankerKit/tree/0.1.0" class="version">v0.1.0</a>
+      <div class="links">
+        <a href="#installation">Docs</a>
+        <button class="icon compact" id="mobile-search" aria-label="Search docs"><svg aria-hidden="true"><use href="icons.svg#search"/></svg></button>
+        <a href="#surface" class="wide">Components</a>
+        <a href="#examples" class="wide">Examples</a>
+      </div>
+      <a class="icon wide" href="https://github.com/United-States-Clanker-Company/ClankerKit" aria-label="GitHub repository"><svg aria-hidden="true"><use href="icons.svg#github"/></svg></a>
+      <button type="button" class="icon" id="theme" aria-label="Toggle dark mode"><svg aria-hidden="true"><use href="icons.svg#moon"/></svg><svg aria-hidden="true"><use href="icons.svg#sun"/></svg></button>
+    </nav>
+  </header>
+  <main>
+    <section class="hero" aria-labelledby="title">
+      <canvas id="waves" aria-hidden="true"></canvas>
+      <div class="wrap intro">
+        <div class="pitch">
+          <h1 id="title">ClankerKit</h1>
+          <p>Open-source SwiftUI components for sign-in, camera capture, and checkout.</p>
+          <div class="actions">
+            <a href="#installation" class="primary">Get started <svg aria-hidden="true"><use href="icons.svg#arrow"/></svg></a>
+            <a href="https://github.com/United-States-Clanker-Company/ClankerKit"><svg aria-hidden="true"><use href="icons.svg#github"/></svg> View on GitHub</a>
+          </div>
+          <div class="requirements">
+            <span><svg aria-hidden="true"><use href="icons.svg#swift"/></svg> Swift 6.4</span>
+            <span><svg aria-hidden="true"><use href="icons.svg#iphone"/></svg> iOS 27+</span>
+            <a href="https://github.com/United-States-Clanker-Company/ClankerKit/blob/master/LICENSE"><svg aria-hidden="true"><use href="icons.svg#license"/></svg> MIT License</a>
+          </div>
+        </div>
+        <div id="demo" role="region" aria-label="Interactive examples. Simulated on this page, no messages or payments are sent." data-demo="signin">
+          <div class="device">
+            <svg class="note" aria-hidden="true" viewBox="0 0 94 82">
+              <g transform="translate(28 2) rotate(8)">
+                <path d="M2 5Q10 4 21 2M12 4C11 7 9 12 9 18m10-9-3 10c2-5 7-11 10-10m3 0c-7 16 5 6 8-1 0 16-8 24-13 20-3-4 9-9 17-13M50 9q-6 15 2 8l7-8m1-4c-3 7-10 22 5 10M54 12l12-4M51 4l1-1"/>
+              </g>
+              <path d="M70 32C81 61 47 78 7 67m13-9C14 62 7 65 4 66q6 5 14 12"/>
+            </svg>
+            <div class="screen">
+              <canvas id="artwork" width="900" height="1956" aria-hidden="true"></canvas>
+              <div class="status" aria-hidden="true">
+                <b>9:41</b><i></i>
+                <svg viewBox="0 0 70 14" fill="currentColor" stroke="none">
+                  <rect x="0" y="8" width="3.5" height="5" rx="1"/>
+                  <rect x="5" y="6" width="3.5" height="7" rx="1"/>
+                  <rect x="10" y="3" width="3.5" height="10" rx="1"/>
+                  <rect x="15" y="1" width="3.5" height="12" rx="1"/>
+                  <path d="M23 4Q31-3 39 4l-2 2q-6-5-12 0zm3 3q5-4 10 0l-2 2q-3-2.5-6 0zm3 3q2-2 4 0l-2 2.5Z"/>
+                  <rect x="43" y="1" width="24" height="12" fill="none" stroke="currentColor" opacity=".6" rx="3.5"/>
+                  <rect x="45" y="3" width="20" height="8" rx="2"/>
+                  <path d="M69 5q2 2 0 4Z"/>
+                </svg>
+              </div>
+              <div id="app" tabindex="-1">
+                <noscript>Enable JavaScript to try the interactive examples.</noscript>
+              </div>
+            </div>
+          </div>
+          <div class="controls">
+            <div role="group" aria-label="Choose an example">
+              <button data-show="signin" aria-pressed="true"><svg aria-hidden="true"><use href="icons.svg#message"/></svg> Sign in</button>
+              <button data-show="capture" aria-pressed="false"><svg aria-hidden="true"><use href="icons.svg#camera"/></svg> Capture</button>
+              <button data-show="payment" aria-pressed="false"><svg aria-hidden="true"><use href="icons.svg#card"/></svg> Payment</button>
+            </div>
+            <button id="reset" aria-label="Restart example" title="Restart example"><svg aria-hidden="true"><use href="icons.svg#reset"/></svg></button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="wrap docs">
+      <aside>
+        <button id="search"><svg aria-hidden="true"><use href="icons.svg#search"/></svg> Search docs <kbd>⌘ K</kbd></button>
+        <nav aria-label="Documentation">
+          <h2>Getting started</h2>
+          <a href="#installation">Installation</a>
+          <a href="#first-sheet">Your first sheet</a>
+          <a href="#examples">Run the examples</a>
+          <h2>Components</h2>
+          <a href="#surface">Surface</a>
+          <a href="#keypad">NumericKeypad</a>
+          <a href="#digits">DigitTransition</a>
+          <a href="#capture">CaptureSurface</a>
+          <a href="#payment">PaymentSheet</a>
+          <a href="#label">RollingLabel</a>
+        </nav>
+      </aside>
+      <article aria-label="ClankerKit documentation">
+        <section id="installation">
+          <h2>Installation</h2>
+          <p>ClankerKit is a Swift package with no external dependencies. You’ll need Xcode 27 with Swift 6.4 and a deployment target of iOS 27 or later.</p>
+          <ol>
+            <li>In Xcode, choose <strong>File → Add Package Dependencies…</strong></li>
+            <li>Paste the package URL into the search field.
+              <pre><code>https://github.com/United-States-Clanker-Company/ClankerKit.git</code></pre>
+            </li>
+            <li>Select version <strong>0.1.0</strong> and add the <strong>ClankerKit</strong> library to your app target.</li>
+          </ol>
+          <details>
+            <summary>Using Package.swift</summary>
+            <p>Add the package to your manifest’s <code>dependencies</code> array.</p>
+            <pre><code>.package(
+    url: "https://github.com/United-States-Clanker-Company/ClankerKit.git",
+    from: "0.1.0"
+)</code></pre>
+            <p>Add <code>"ClankerKit"</code> to the dependencies of your iOS target.</p>
+          </details>
+        </section>
+
+        <section id="first-sheet">
+          <h2>Your first sheet</h2>
+          <p>Drop <code>Welcome()</code> into a window or a full-screen view. Tap the label to open the sheet. Cancel folds it back into the button. Continue expands it into a greeting.</p>
+          <pre data-file="Welcome.swift"><code>import SwiftUI
+import ClankerKit
+
+struct Welcome: View {
+    @State private var name: String?
+
+    var body: some View {
+        if let name {
+            Text("Welcome, \(name)!")
+                .frame(maxWidth: .infinity, maxHeight: .infinity)
+                .background(.background)
+        } else {
+            Surface(
+                fill: Color(uiColor: .systemBackground),
+                buttonFill: .indigo,
+                onHandoff: { name = $0 }
+            ) {
+                Text("Sign in").foregroundStyle(.white).padding()
+            } content: { actions in
+                VStack(spacing: 20) {
+                    Button("Continue as Sam") { actions.handoff("Sam") }
+                    Button("Cancel", action: actions.dismiss)
+                }
+                .padding()
+            }
+        }
+    }
+}</code></pre>
+          <p>Use the same background color on the sheet and the destination so the handoff looks continuous.</p>
+        </section>
+
+        <section id="examples">
+          <h2>Run the examples</h2>
+          <p>The <a href="#demo">interactive phone</a> simulates the examples locally in your browser. To try the SwiftUI views, clone the repository and open <a href="https://github.com/United-States-Clanker-Company/ClankerKit/tree/master/Example/SurfaceAuth.xcodeproj">SurfaceAuth.xcodeproj</a> in Xcode.</p>
+          <pre><code>git clone https://github.com/United-States-Clanker-Company/ClankerKit.git
+open ClankerKit/Example/SurfaceAuth.xcodeproj</code></pre>
+          <p>Choose a shared scheme and press <kbd>⌘ R</kbd> to run it.</p>
+          <ul>
+            <li><a href="https://github.com/United-States-Clanker-Company/ClankerKit/blob/master/Example/SurfaceAuth/SignInSheet.swift">SurfaceAuth</a> — Tap the message button, enter <code>4155550123</code>, then <code>123456</code>. Resend alternates between <code>654321</code> and <code>123456</code>.</li>
+            <li><a href="https://github.com/United-States-Clanker-Company/ClankerKit/blob/master/Example/SurfaceAuth/QuickCapture.swift">QuickCapture</a> — Tap the camera, then the shutter. Open the thumbnail in Quick Look. The demo saves shots to Photos, including sample landscapes on the simulator.</li>
+            <li><a href="https://github.com/United-States-Clanker-Company/ClankerKit/blob/master/Example/SurfaceAuth/PaymentExample.swift">Payment</a> — Pick Pro, Coins, or Apparel. Open the checkout menu to try a decline or a delayed approval.</li>
+          </ul>
+          <p>Sign-in and checkout use local data. They send no SMS and make no charges. Your app supplies authentication and payment processing.</p>
+        </section>
+
+        <section id="surface">
+          <h2>Surface</h2>
+          <p>Place a <a href="#first-sheet">Surface</a> in a container that fills the screen. The label sets the size of the button. The sheet grows to fit its content and scrolls when it runs out of space.</p>
+          <dl>
+            <dt><code>actions.dismiss()</code></dt>
+            <dd>Return to the button. Use <code>exitStyle: .disappear</code> to fade out in place instead.</dd>
+            <dt><code>actions.handoff(value)</code></dt>
+            <dd>By default, the sheet expands to cover the container, then passes the value to <code>onHandoff</code>. Replace the surface with the destination in that callback. With <code>.disappear</code>, the sheet fades before the callback runs.</dd>
+            <dt><code>dragToDismiss</code></dt>
+            <dd>Set to <code>false</code> to turn off the downward drag gesture. You can still call <code>actions.dismiss()</code> from your own close button.</dd>
+            <dt><code>dismissalDisabled</code></dt>
+            <dd>Block both gestures and dismiss actions during an operation, such as a payment in progress.</dd>
+          </dl>
+          <a class="source" href="https://github.com/United-States-Clanker-Company/ClankerKit/blob/master/Sources/ClankerKit/Surface.swift">Surface.swift <svg aria-hidden="true"><use href="icons.svg#external"/></svg></a>
+        </section>
+
+        <section id="keypad">
+          <h2>NumericKeypad</h2>
+          <p>Bind a string to the keypad and set a digit limit. Display the string separately so you can group digits or mask them. The bottom left key is optional.</p>
+          <pre data-file="CodeEntry.swift"><code>import SwiftUI
+import ClankerKit
+
+struct CodeEntry: View {
+    @State private var code = ""
+
+    var body: some View {
+        VStack(spacing: 20) {
+            Text(code).monospacedDigit()
+            NumericKeypad(
+                digits: $code,
+                limit: 6,
+                bottomLeading: .init("Clear") { code = "" }
+            )
+        }
+        .padding()
+    }
+}</code></pre>
+          <a class="source" href="https://github.com/United-States-Clanker-Company/ClankerKit/blob/master/Sources/ClankerKit/NumericKeypad.swift">NumericKeypad.swift <svg aria-hidden="true"><use href="icons.svg#external"/></svg></a>
+          <a class="source" href="#demo" data-example="signin">Try sign-in ↑</a>
+        </section>
+
+        <section id="digits">
+          <h2>DigitTransition</h2>
+          <p>Animate each digit as it enters or leaves. Replace <code>Text(code)</code> in <a href="#keypad">CodeEntry</a> with the row below. The index gives each digit its own identity, even when two neighboring digits match.</p>
+          <pre data-file="CodeEntry.swift"><code>HStack {
+    ForEach(Array(code.enumerated()), id: \.offset) { _, digit in
+        Text(String(digit))
+            .monospacedDigit()
+            .transition(DigitTransition())
+    }
+}
+.animation(.smooth(duration: 0.32), value: code)</code></pre>
+          <a class="source" href="https://github.com/United-States-Clanker-Company/ClankerKit/blob/master/Sources/ClankerKit/DigitTransition.swift">DigitTransition.swift <svg aria-hidden="true"><use href="icons.svg#external"/></svg></a>
+        </section>
+
+        <section id="capture">
+          <h2>CaptureSurface</h2>
+          <p>The camera button becomes the shutter, keeping it under your thumb. After capture, the photo slides into a thumbnail that opens in Quick Look. The callback receives the original JPEG.</p>
+          <p>Set <code>NSCameraUsageDescription</code> in your app’s Info.plist before using <code>BackCamera</code> on an iPhone. Keep the camera in <code>@State</code> so it survives view updates.</p>
+          <pre data-file="CameraView.swift"><code>import SwiftUI
+import ClankerKit
+
+struct CameraView: View {
+    @State private var camera = BackCamera()
+    @State private var photo: Data?
+
+    var body: some View {
+        CaptureSurface(camera: camera) { jpeg in
+            photo = jpeg
+        }
+        .background(.black)
+    }
+}</code></pre>
+          <p>Saving to Photos requires <code>NSPhotoLibraryAddUsageDescription</code>. Previewing the JPEG needs no photo library access.</p>
+          <p>On the simulator, supply a <code>CaptureSource</code> with a viewfinder and async methods to start, capture a JPEG, and stop. See <a href="https://github.com/United-States-Clanker-Company/ClankerKit/blob/master/Example/SurfaceAuth/QuickCapture.swift">SampleCamera</a> for a working implementation.</p>
+          <a class="source" href="https://github.com/United-States-Clanker-Company/ClankerKit/blob/master/Sources/ClankerKit/CaptureSurface.swift">CaptureSurface.swift <svg aria-hidden="true"><use href="icons.svg#external"/></svg></a>
+          <a class="source" href="https://github.com/United-States-Clanker-Company/ClankerKit/blob/master/Sources/ClankerKit/BackCamera.swift">BackCamera.swift <svg aria-hidden="true"><use href="icons.svg#external"/></svg></a>
+          <a class="source" href="#demo" data-example="capture">Try capture ↑</a>
+        </section>
+
+        <section id="payment">
+          <h2>PaymentSheet</h2>
+          <p>Provide the checkout and receipt views. <code>PaymentPhase</code> controls which one is visible. This local example skips straight to confirmation.</p>
+          <pre data-file="Checkout.swift"><code>import SwiftUI
+import ClankerKit
+
+struct Checkout: View {
+    @State private var phase = PaymentPhase.checkout
+
+    var body: some View {
+        PaymentSheet(phase: phase) {
+            Button("Simulate payment") { phase = .confirmed }
+        } confirmation: {
+            Text("Order confirmed")
+        }
+    }
+}</code></pre>
+          <p>In a real checkout, set <code>.processing</code> while authorizing and <code>.pending</code> if the result is delayed. Both hide and disable the checkout. Pass <code>dismissalDisabled: phase.isWaiting</code> to the enclosing <a href="#surface">Surface</a>.</p>
+          <p>Switch to <code>.confirmed</code> only when the payment succeeds. On decline, return to <code>.checkout</code> and show the error in your checkout view.</p>
+          <a class="source" href="https://github.com/United-States-Clanker-Company/ClankerKit/blob/master/Sources/ClankerKit/PaymentSheet.swift">PaymentSheet.swift <svg aria-hidden="true"><use href="icons.svg#external"/></svg></a>
+          <a class="source" href="#demo" data-example="payment">Try checkout ↑</a>
+        </section>
+
+        <section id="label">
+          <h2>RollingLabel</h2>
+          <p>Cycle through a short introduction and settle on the button title. VoiceOver and Reduce Motion skip the introduction and present the final title immediately.</p>
+          <pre data-file="SwiftUI"><code>RollingLabel("Create something", through: [
+    "Create without limits",
+    "Create in full resolution"
+])</code></pre>
+          <a class="source" href="https://github.com/United-States-Clanker-Company/ClankerKit/blob/master/Sources/ClankerKit/RollingLabel.swift">RollingLabel.swift <svg aria-hidden="true"><use href="icons.svg#external"/></svg></a>
+        </section>
+      </article>
+    </div>
+  </main>
+  <footer class="wrap">
+    <a href="#top" class="brand"><img src="mark.svg" width="26" height="26" alt="">ClankerKit</a>
+    <a href="https://github.com/United-States-Clanker-Company/ClankerKit/blob/master/LICENSE">MIT License</a>
+    <a href="https://github.com/United-States-Clanker-Company/ClankerKit">GitHub <svg aria-hidden="true"><use href="icons.svg#external"/></svg></a>
+  </footer>
+
+  <dialog aria-label="Search documentation">
+    <form method="dialog">
+      <svg aria-hidden="true"><use href="icons.svg#search"/></svg>
+      <input type="search" placeholder="Search documentation" aria-label="Search documentation" autofocus>
+      <button aria-label="Close search"><svg aria-hidden="true"><use href="icons.svg#close"/></svg></button>
+    </form>
+    <div id="results"></div>
+  </dialog>
+</body>
+</html>

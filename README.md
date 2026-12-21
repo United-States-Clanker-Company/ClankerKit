@@ -2,6 +2,8 @@
 
 SwiftUI components for iOS 27+. Turn a button into a sign-in sheet, keep the shutter under your thumb as the camera opens, or take a checkout from payment to receipt in place.
 
+[Try the interactive examples and read the docs](https://clankerkit.dev)
+
 | [Sign in](Example/SurfaceAuth/SignInSheet.swift) | [Quick Capture](Example/SurfaceAuth/QuickCapture.swift) | [Payment](Example/SurfaceAuth/PaymentExample.swift) |
 | :---: | :---: | :---: |
 | <img src="Documentation/sign-in.gif" width="235" alt="A message button opens a numeric keypad and hands off to the home screen"> | <img src="Documentation/quick-capture.gif" width="235" alt="A camera opens above the shutter and the photo slides into a thumbnail"> | <img src="Documentation/payment.gif" width="235" alt="An upgrade button expands into checkout and then shows a receipt"> |
