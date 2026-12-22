@@ -1,4 +1,4 @@
-// Port of Example/SurfaceAuth/Artwork.swift. The three examples share one folded wallpaper.
+// Port of Example/SurfaceAuth/Artwork.swift. The examples share one folded wallpaper.
 function drawWallpaper() {
   const canvas = document.querySelector("#artwork");
   const ctx = canvas.getContext("2d");

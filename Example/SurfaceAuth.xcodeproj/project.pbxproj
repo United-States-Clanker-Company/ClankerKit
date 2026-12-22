@@ -13,6 +13,7 @@
 		5B3A5C8B2461A41AD8E66B39 /* SurfaceAuthApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8B7BC76F24A2F5FB6D89B2CE /* SurfaceAuthApp.swift */; };
 		810ED93C171A988054586395 /* Artwork.swift in Sources */ = {isa = PBXBuildFile; fileRef = F46FC69322D0E71D5134318B /* Artwork.swift */; };
 		8354DEE75A2DA0BD0443AB23 /* Home.swift in Sources */ = {isa = PBXBuildFile; fileRef = E9F6BCC54D3434F92AE24779 /* Home.swift */; };
+		892AA930087A0A21BE13E304 /* HelpFlag.swift in Sources */ = {isa = PBXBuildFile; fileRef = 48C3115B2E257881E9653D1D /* HelpFlag.swift */; };
 		E871F10BFF714B2E9BC503FC /* DemoPayment.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9FD110FB33414FFB955560AD /* DemoPayment.swift */; };
 		7E72167F9EFC426C928A5D03 /* PaymentExample.swift in Sources */ = {isa = PBXBuildFile; fileRef = BF2CDD57B7F149CCBD0D91FF /* PaymentExample.swift */; };
 		3179780D519041448C7347DA /* QuickCapture.swift in Sources */ = {isa = PBXBuildFile; fileRef = FFBD8673C4304E299E5F4660 /* QuickCapture.swift */; };
@@ -53,6 +54,7 @@
 		BAEC45AD5EB5C6E17C4E3794 /* SurfaceAuthUITests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SurfaceAuthUITests.swift; sourceTree = "<group>"; };
 		BB03B30347337F33E175B6D7 /* SurfaceAuth.app */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.application; path = SurfaceAuth.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		E9F6BCC54D3434F92AE24779 /* Home.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Home.swift; sourceTree = "<group>"; };
+		48C3115B2E257881E9653D1D /* HelpFlag.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HelpFlag.swift; sourceTree = "<group>"; };
 		9FD110FB33414FFB955560AD /* DemoPayment.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DemoPayment.swift; sourceTree = "<group>"; };
 		BF2CDD57B7F149CCBD0D91FF /* PaymentExample.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PaymentExample.swift; sourceTree = "<group>"; };
 		FFBD8673C4304E299E5F4660 /* QuickCapture.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = QuickCapture.swift; sourceTree = "<group>"; };
@@ -124,6 +126,7 @@
 			isa = PBXGroup;
 			children = (
 				F46FC69322D0E71D5134318B /* Artwork.swift */,
+				48C3115B2E257881E9653D1D /* HelpFlag.swift */,
 				E9F6BCC54D3434F92AE24779 /* Home.swift */,
 				9FD110FB33414FFB955560AD /* DemoPayment.swift */,
 				BF2CDD57B7F149CCBD0D91FF /* PaymentExample.swift */,
@@ -238,6 +241,7 @@
 			files = (
 				810ED93C171A988054586395 /* Artwork.swift in Sources */,
 				8354DEE75A2DA0BD0443AB23 /* Home.swift in Sources */,
+				892AA930087A0A21BE13E304 /* HelpFlag.swift in Sources */,
 				E871F10BFF714B2E9BC503FC /* DemoPayment.swift in Sources */,
 				7E72167F9EFC426C928A5D03 /* PaymentExample.swift in Sources */,
 				3179780D519041448C7347DA /* QuickCapture.swift in Sources */,

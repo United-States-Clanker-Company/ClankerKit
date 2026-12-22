@@ -46,7 +46,7 @@
     <section class="hero" aria-labelledby="title">
       <div class="pitch">
         <h1 id="title">Turn a button into a full-screen flow.</h1>
-        <p>ClankerKit brings sign-in, camera capture, and checkout to SwiftUI. Each interaction opens where you tap and grows to fit its content.</p>
+        <p>Try sign-in, camera capture, checkout, and bug reporting in SwiftUI. Each interaction opens where you tap and grows to fit its content.</p>
         <div class="requirements">
           <a href="https://github.com/United-States-Clanker-Company/ClankerKit/tree/0.1.0">v0.1.0</a>
           <span>Swift 6.4</span>
@@ -86,6 +86,16 @@
               <path class="lit" d="m40 11 3 3 5-6"/>
             </svg>
             Payment <small>PaymentSheet</small>
+            <svg aria-hidden="true"><use href="icons.svg#arrow"/></svg>
+          </button>
+          <button data-show="resolve" aria-pressed="false">
+            <svg class="diagram" viewBox="0 0 52 22" aria-hidden="true">
+              <rect x="1" y="3" width="20" height="16" rx="4"/>
+              <path d="M5 8h10M5 12h6m13-1h9m-4-4 4 4-4 4"/>
+              <circle cx="44" cy="11" r="7"/>
+              <path class="lit" d="m40.5 11 2.5 2.5 4.5-5"/>
+            </svg>
+            Help flag <small>Resolve</small>
             <svg aria-hidden="true"><use href="icons.svg#arrow"/></svg>
           </button>
         </div>
@@ -131,6 +141,7 @@
           <a href="#examples">Run the examples</a>
           <h2>Components</h2>
           <a href="#surface">Surface</a>
+          <a href="#resolve">Resolve</a>
           <a href="#keypad">NumericKeypad</a>
           <a href="#digits">DigitTransition</a>
           <a href="#capture">CaptureSurface</a>
@@ -204,8 +215,9 @@ open ClankerKit/Example/SurfaceAuth.xcodeproj</code></pre>
             <li><a href="https://github.com/United-States-Clanker-Company/ClankerKit/blob/master/Example/SurfaceAuth/SignInSheet.swift">SurfaceAuth</a> — Tap the message button, enter <code>4155550123</code>, then <code>123456</code>. Resend alternates between <code>654321</code> and <code>123456</code>.</li>
             <li><a href="https://github.com/United-States-Clanker-Company/ClankerKit/blob/master/Example/SurfaceAuth/QuickCapture.swift">QuickCapture</a> — Tap the camera, then the shutter. Open the thumbnail in Quick Look. The demo saves shots to Photos, including sample landscapes on the simulator.</li>
             <li><a href="https://github.com/United-States-Clanker-Company/ClankerKit/blob/master/Example/SurfaceAuth/PaymentExample.swift">Payment</a> — Pick Pro, Coins, or Apparel. Open the checkout menu to try a decline or a delayed approval.</li>
+            <li><a href="https://github.com/United-States-Clanker-Company/ClankerKit/blob/master/Example/SurfaceAuth/HelpFlag.swift">Resolve</a> — Tap the orange flag on Welcome Home. Describe the issue, tap <strong>Submit report</strong>, then choose whether to allow follow-up by text at your verified number.</li>
           </ul>
-          <p>Sign-in and checkout use local data. They send no SMS and make no charges. Your app supplies authentication and payment processing.</p>
+          <p>The demos run locally. They send no SMS or bug reports and make no charges. Your app supplies authentication, payment processing, and report delivery.</p>
         </section>
 
         <section id="surface">
@@ -222,6 +234,45 @@ open ClankerKit/Example/SurfaceAuth.xcodeproj</code></pre>
             <dd>Block both gestures and dismiss actions during an operation, such as a payment in progress.</dd>
           </dl>
           <a class="source" href="https://github.com/United-States-Clanker-Company/ClankerKit/blob/master/Sources/ClankerKit/Surface.swift">Surface.swift <svg aria-hidden="true"><use href="icons.svg#external"/></svg></a>
+        </section>
+
+        <section id="resolve">
+          <h2>Resolve</h2>
+          <p>Place <code>Resolve</code> wherever the button belongs in your layout. Tapping it opens a centered form and blocks interaction with the screen behind it. The form fits its contents and scrolls when space above the keyboard runs out.</p>
+          <p>Use the <code>master</code> branch for this component until the next package release.</p>
+          <pre data-file="HelpFlag.swift"><code>import SwiftUI
+import ClankerKit
+
+struct HelpFlag: View {
+    @State private var report = ""
+
+    var body: some View {
+        Resolve(fill: Color(uiColor: .systemBackground), buttonFill: .orange,
+                confirmation: "Report submitted") {
+            Image(systemName: "flag.fill")
+                .foregroundStyle(.white)
+                .frame(width: 44, height: 44)
+                .accessibilityLabel("Report a bug")
+        } content: { actions in
+            VStack(spacing: 16) {
+                TextField("Describe the issue…", text: $report, axis: .vertical)
+                    .lineLimit(4...7)
+                Button("Simulate submission") {
+                    report = ""
+                    actions.complete()
+                }
+                .disabled(report.isEmpty)
+                Button("Cancel", action: actions.dismiss)
+            }
+            .padding()
+        }
+    }
+}</code></pre>
+          <p>Call <code>actions.dismiss()</code> to return directly to the button. After a successful submission, call <code>actions.complete()</code> to show a checkmark and your confirmation message inside the full-size popover. The popover then shrinks back into the button in one motion. Keep the button in place through the animation.</p>
+          <p>For a multi-step form, switch pages inside the content closure. The help flag slides from the report to a follow-up question. Tap Back to edit the draft or choose either answer to submit.</p>
+          <p>Pass <code>dismissalDisabled: true</code> while waiting for a response. This blocks cancellation and still allows completion. On failure, reenable dismissal and show the error alongside the draft.</p>
+          <a class="source" href="https://github.com/United-States-Clanker-Company/ClankerKit/blob/master/Sources/ClankerKit/Resolve.swift">Resolve.swift <svg aria-hidden="true"><use href="icons.svg#external"/></svg></a>
+          <a class="source" href="#demo" data-example="resolve">Try the help flag ↑</a>
         </section>
 
         <section id="keypad">

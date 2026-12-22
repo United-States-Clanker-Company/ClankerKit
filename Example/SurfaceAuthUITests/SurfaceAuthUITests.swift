@@ -23,21 +23,45 @@ final class SurfaceAuthUITests: XCTestCase {
         XCTAssertEqual(app.keyboards.count, 0)
     }
 
-    private func requestCode() {
+    private func requestCode(phone: String = "4155550123") {
         app.launch()
         app.buttons["Sign in"].tap()
         XCTAssertTrue(app.buttons["Close"].waitForExistence(timeout: 3))
         XCTAssertEqual(app.keyboards.count, 0)
         XCTAssertFalse(app.buttons["Resend"].exists)
         XCTAssertFalse(app.staticTexts["US or Canada. No real SMS will be sent."].exists)
-        enter("4155550123")
+        enter(phone)
         expectSpinnerOnly()
         XCTAssertTrue(app.buttons["Back"].waitForExistence(timeout: 7))
         XCTAssertFalse(app.buttons["Close"].exists)
         XCTAssertFalse(app.buttons["Edit"].exists)
         XCTAssertFalse(app.buttons["Use demo code 123456"].exists)
-        XCTAssertFalse(app.staticTexts["+1 (415) 555-0123"].exists)
+        XCTAssertEqual(app.staticTexts.containing(NSPredicate(format: "label BEGINSWITH '+1 ('")).count, 0)
         XCTAssertFalse(app.buttons["Sign in"].exists)
+    }
+
+    func testReportOffersToFollowUpAtTheNumberUsedToSignIn() {
+        requestCode(phone: "2125550148")
+        enter("123456")
+        let flag = app.buttons["Report a bug"]
+        XCTAssertTrue(flag.waitForExistence(timeout: 8))
+        flag.tap()
+        let report = app.descendants(matching: .any)["report"]
+        XCTAssertTrue(report.waitForExistence(timeout: 3))
+        report.typeText("My photo is missing.")
+        let submit = app.buttons["Submit report"]
+        submit.tap()
+        let back = app.buttons["Back"]
+        XCTAssertTrue(back.waitForExistence(timeout: 3))
+        let contact = NSPredicate(format: "label CONTAINS %@", "+1 (212) 555-0148")
+        XCTAssertTrue(app.staticTexts.containing(contact).firstMatch.exists)
+        back.tap()
+        XCTAssertTrue(submit.waitForExistence(timeout: 3))
+        XCTAssertEqual(report.value as? String, "My photo is missing.")
+        submit.tap()
+        app.buttons["No thanks"].tap()
+        XCTAssertTrue(app.otherElements["Report submitted"].waitForExistence(timeout: 3))
+        XCTAssertTrue(flag.wait(for: \.isHittable, toEqual: true, timeout: 4))
     }
 
     func testResendClearsPartialCodeAndVerificationHandsOffToHome() {
@@ -78,6 +102,64 @@ final class SurfaceAuthUITests: XCTestCase {
         app.scrollViews.firstMatch.swipeDown()
         app.buttons["Close"].tap()
         XCTAssertTrue(app.buttons["Sign in"].waitForExistence(timeout: 3))
+    }
+}
+
+@MainActor
+final class ResolveUITests: XCTestCase {
+    func testReportStaysModalUntilCancelledOrCompleted() {
+        continueAfterFailure = false
+        let app = XCUIApplication()
+        app.launchArguments = ["--resolve"]
+        app.launch()
+        let flag = app.buttons["Report a bug"]
+        let close = app.buttons["Close report"]
+        let submit = app.buttons["Submit report"]
+        let report = app.descendants(matching: .any)["report"]
+        XCTAssertTrue(flag.waitForExistence(timeout: 4))
+        let source = flag.frame
+        flag.tap()
+        XCTAssertTrue(close.waitForExistence(timeout: 3))
+        XCTAssertFalse(flag.isHittable)
+        app.coordinate(withNormalizedOffset: CGVector(dx: 0.05, dy: 0.1)).tap()
+        XCTAssertTrue(close.isHittable)
+        close.tap()
+        XCTAssertTrue(flag.wait(for: \.isHittable, toEqual: true, timeout: 3))
+        XCTAssertEqual(flag.frame, source)
+
+        flag.tap()
+        XCTAssertTrue(submit.waitForExistence(timeout: 3))
+        XCTAssertEqual(report.frame.midX, app.frame.midX, accuracy: 1)
+        if let keyboard = app.keyboards.allElementsBoundByIndex.first {
+            XCTAssertLessThanOrEqual(submit.frame.maxY, keyboard.frame.minY)
+        }
+        submit.tap()
+        XCTAssertTrue(app.staticTexts["Describe the issue before submitting."].waitForExistence(timeout: 2))
+        report.typeText("My photo is missing.")
+        XCTAssertEqual(report.value as? String, "My photo is missing.")
+        XCTAssertTrue(submit.isHittable)
+        let panel = app.scrollViews.firstMatch.frame
+        submit.tap()
+        let yes = app.buttons["Yes, text me"]
+        XCTAssertTrue(yes.waitForExistence(timeout: 3))
+        XCTAssertFalse(submit.exists)
+        XCTAssertFalse(flag.isHittable)
+        XCTAssertEqual(app.keyboards.count, 0)
+        XCTAssertTrue(app.buttons["No thanks"].isHittable)
+        XCTAssertEqual(app.scrollViews.firstMatch.frame.size, panel.size)
+        let confirmation = app.otherElements["Report submitted"]
+        XCTAssertFalse(confirmation.exists)
+        yes.tap()
+        XCTAssertTrue(confirmation.waitForExistence(timeout: 3))
+        XCTAssertEqual(confirmation.frame.size, panel.size)
+        XCTAssertEqual(confirmation.frame.midX, panel.midX, accuracy: 1)
+        XCTAssertTrue(flag.wait(for: \.isHittable, toEqual: true, timeout: 4))
+        XCTAssertEqual(flag.frame, source)
+        flag.tap()
+        XCTAssertTrue(report.waitForExistence(timeout: 3))
+        XCTAssertNotEqual(report.value as? String, "My photo is missing.")
+        close.tap()
+        XCTAssertTrue(flag.wait(for: \.isHittable, toEqual: true, timeout: 3))
     }
 }
 

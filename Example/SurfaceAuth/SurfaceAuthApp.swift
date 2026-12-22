@@ -5,7 +5,9 @@ import ClankerKit
 struct SurfaceAuthApp: App {
     var body: some Scene {
         WindowGroup {
-            if CommandLine.arguments.contains("--payment") {
+            if CommandLine.arguments.contains("--resolve"), let member = PhoneNumber("4155550123") {
+                Home(member: member)
+            } else if CommandLine.arguments.contains("--payment") {
                 PaymentExample()
             } else if CommandLine.arguments.contains("--quick-capture") {
                 QuickCapture()
